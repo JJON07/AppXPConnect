@@ -1,45 +1,215 @@
-<!-- TODO (Integrante 2): Completar todos os campos do formulário + preview da imagem + estilização -->
-<div class="card shadow-sm">
-  <div class="card-header bg-white">
-    <h3 class="card-title text-xp mb-0">Detalhes / Edição da Experiência</h3>
+<div class="py-3">
+  <a routerLink="/experiencias" class="text-xp small text-decoration-none">&larr; Voltar para Explorar</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <h3 class="card-title text-xp fw-bold mb-0">
+      @if (tipoOperacao === 'INCLUIR') {
+        Nova Experiência
+      } @else {
+        Detalhes / Edição da Experiência
+      }
+    </h3>
+    <span class="badge" [class.bg-success]="tipoOperacao === 'INCLUIR'" [class.bg-secondary]="tipoOperacao === 'ALTERAR'">
+      Modo: {{ tipoOperacao }}
+    </span>
   </div>
-  <form (ngSubmit)="submit()" #experienciaForm="ngForm">
+
+  <form (ngSubmit)="submit(experienciaForm)" #experienciaForm="ngForm" novalidate>
     <div class="card-body">
-      <div class="row g-3">
-        <div class="col-md-6">
-          <label class="form-label">Título</label>
-          <input type="text" class="form-control" name="titulo" [(ngModel)]="experiencia.titulo" required>
+      <div class="row g-4">
+
+        <!-- Coluna da esquerda: pré-visualização (detalhe) da experiência -->
+        <div class="col-lg-4">
+          <div class="preview border rounded overflow-hidden bg-light">
+            @if (experiencia.imagem && imagem.valid) {
+              <img [src]="experiencia.imagem" [alt]="experiencia.titulo" class="preview-img">
+            } @else {
+              <div class="preview-vazio text-muted small">Pré-visualização da imagem</div>
+            }
+          </div>
+          <div class="mt-3">
+            @if (experiencia.categoria) {
+              <span class="badge badge-categoria mb-2">{{ experiencia.categoria }}</span>
+            }
+            <h5 class="fw-bold mb-1">{{ experiencia.titulo || 'Título da experiência' }}</h5>
+            <p class="small text-muted mb-1">{{ experiencia.bairro || 'Bairro' }} — {{ experiencia.empresa || 'Empresa' }}</p>
+            @if (experiencia.data) {
+              <p class="small mb-1">{{ experiencia.data | date: 'dd/MM/yyyy' }} às {{ experiencia.horario }}</p>
+            }
+            <p class="fw-bold text-xp mb-0">
+              @if (experiencia.preco === 0) {
+                Gratuito
+              } @else {
+                {{ experiencia.preco | currency: 'BRL' }}
+              }
+            </p>
+          </div>
         </div>
-        <div class="col-md-3">
-          <label class="form-label">Categoria</label>
-          <select class="form-select" name="categoria" [(ngModel)]="experiencia.categoria" required>
-            <option value="">Selecione</option>
-            <option value="Gastronomia">Gastronomia</option>
-            <option value="Cultura">Cultura</option>
-            <option value="Lazer">Lazer</option>
-          </select>
-        </div>
-        <div class="col-md-3">
-          <label class="form-label">Preço (R$)</label>
-          <input type="number" class="form-control" name="preco" [(ngModel)]="experiencia.preco" required>
+
+        <!-- Coluna da direita: formulário com validações -->
+        <div class="col-lg-8">
+          <div class="row g-3">
+
+            <div class="col-md-8">
+              <label class="form-label">Título *</label>
+              <input type="text" class="form-control" name="titulo" [(ngModel)]="experiencia.titulo" #titulo="ngModel"
+                required minlength="5" maxlength="100"
+                [class.is-invalid]="titulo.invalid && (titulo.dirty || titulo.touched)"
+                [class.is-valid]="titulo.valid && (titulo.dirty || titulo.touched)">
+              @if (titulo.invalid && (titulo.dirty || titulo.touched)) {
+                <div class="invalid-feedback d-block">
+                  @if (titulo.errors?.['required']) { O título é obrigatório. }
+                  @if (titulo.errors?.['minlength']) { O título deve ter pelo menos 5 caracteres. }
+                </div>
+              }
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Categoria *</label>
+              <select class="form-select" name="categoria" [(ngModel)]="experiencia.categoria" #categoria="ngModel" required
+                [class.is-invalid]="categoria.invalid && (categoria.dirty || categoria.touched)"
+                [class.is-valid]="categoria.valid && (categoria.dirty || categoria.touched)">
+                <option value="">Selecione</option>
+                @for (cat of categorias; track cat) {
+                  <option [value]="cat">{{ cat }}</option>
+                }
+              </select>
+              @if (categoria.invalid && (categoria.dirty || categoria.touched)) {
+                <div class="invalid-feedback d-block">Selecione uma categoria.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Empresa / Organizador *</label>
+              <input type="text" class="form-control" name="empresa" [(ngModel)]="experiencia.empresa" #empresa="ngModel"
+                required minlength="2"
+                [class.is-invalid]="empresa.invalid && (empresa.dirty || empresa.touched)"
+                [class.is-valid]="empresa.valid && (empresa.dirty || empresa.touched)">
+              @if (empresa.invalid && (empresa.dirty || empresa.touched)) {
+                <div class="invalid-feedback d-block">
+                  @if (empresa.errors?.['required']) { O nome da empresa é obrigatório. }
+                  @if (empresa.errors?.['minlength']) { O nome da empresa deve ter pelo menos 2 caracteres. }
+                </div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Bairro / Região *</label>
+              <input type="text" class="form-control" name="bairro" [(ngModel)]="experiencia.bairro" #bairro="ngModel"
+                required minlength="3" placeholder="Ex: Centro, Pampulha"
+                [class.is-invalid]="bairro.invalid && (bairro.dirty || bairro.touched)"
+                [class.is-valid]="bairro.valid && (bairro.dirty || bairro.touched)">
+              @if (bairro.invalid && (bairro.dirty || bairro.touched)) {
+                <div class="invalid-feedback d-block">
+                  @if (bairro.errors?.['required']) { O bairro é obrigatório. }
+                  @if (bairro.errors?.['minlength']) { O bairro deve ter pelo menos 3 caracteres. }
+                </div>
+              }
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Data *</label>
+              <input type="date" class="form-control" name="data" [(ngModel)]="experiencia.data" #data="ngModel" required
+                [class.is-invalid]="data.invalid && (data.dirty || data.touched)"
+                [class.is-valid]="data.valid && (data.dirty || data.touched)">
+              @if (data.invalid && (data.dirty || data.touched)) {
+                <div class="invalid-feedback d-block">Informe uma data válida.</div>
+              }
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Horário *</label>
+              <input type="text" class="form-control" name="horario" [(ngModel)]="experiencia.horario" #horario="ngModel"
+                required [pattern]="padraoHorario" placeholder="Ex: 14:00" maxlength="5"
+                [class.is-invalid]="horario.invalid && (horario.dirty || horario.touched)"
+                [class.is-valid]="horario.valid && (horario.dirty || horario.touched)">
+              @if (horario.invalid && (horario.dirty || horario.touched)) {
+                <div class="invalid-feedback d-block">
+                  @if (horario.errors?.['required']) { O horário é obrigatório. }
+                  @if (horario.errors?.['pattern']) { Use o formato HH:MM (ex: 09:30). }
+                </div>
+              }
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Preço (R$) *</label>
+              <input type="number" class="form-control" name="preco" [(ngModel)]="experiencia.preco" #preco="ngModel"
+                required min="0" step="0.01"
+                [class.is-invalid]="preco.invalid && (preco.dirty || preco.touched)"
+                [class.is-valid]="preco.valid && (preco.dirty || preco.touched)">
+              @if (preco.invalid && (preco.dirty || preco.touched)) {
+                <div class="invalid-feedback d-block">
+                  @if (preco.errors?.['required']) { O preço é obrigatório (use 0 para gratuito). }
+                  @if (preco.errors?.['min']) { O preço não pode ser negativo. }
+                </div>
+              } @else {
+                <div class="form-text">Use 0 para experiências gratuitas.</div>
+              }
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">URL da Imagem *</label>
+              <input type="text" class="form-control" name="imagem" [(ngModel)]="experiencia.imagem" #imagem="ngModel"
+                required [pattern]="padraoImagem" placeholder="https://..."
+                [class.is-invalid]="imagem.invalid && (imagem.dirty || imagem.touched)"
+                [class.is-valid]="imagem.valid && (imagem.dirty || imagem.touched)">
+              @if (imagem.invalid && (imagem.dirty || imagem.touched)) {
+                <div class="invalid-feedback d-block">
+                  @if (imagem.errors?.['required']) { A URL da imagem é obrigatória. }
+                  @if (imagem.errors?.['pattern']) { A URL deve começar com http:// ou https:// }
+                </div>
+              }
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Descrição *</label>
+              <textarea class="form-control" rows="4" name="descricao" [(ngModel)]="experiencia.descricao" #descricao="ngModel"
+                required minlength="20" maxlength="500"
+                [class.is-invalid]="descricao.invalid && (descricao.dirty || descricao.touched)"
+                [class.is-valid]="descricao.valid && (descricao.dirty || descricao.touched)"></textarea>
+              <div class="d-flex justify-content-between">
+                <div>
+                  @if (descricao.invalid && (descricao.dirty || descricao.touched)) {
+                    <div class="invalid-feedback d-block">
+                      @if (descricao.errors?.['required']) { A descrição é obrigatória. }
+                      @if (descricao.errors?.['minlength']) { A descrição deve ter pelo menos 20 caracteres. }
+                    </div>
+                  }
+                </div>
+                <small class="text-muted">{{ (experiencia.descricao || '').length }}/500</small>
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
     </div>
-    <div class="card-footer d-flex gap-2">
-      <button type="submit" class="btn btn-primary" [disabled]="!experienciaForm.valid">Salvar</button>
-      <button type="button" class="btn btn-success" (click)="novaExperiencia(); experienciaForm.reset()">Nova Experiência</button>
-      <button type="button" class="btn btn-danger" (click)="abrirModal()">Excluir</button>
+
+    <div class="card-footer bg-white">
+      @if (experienciaForm.invalid) {
+        <p class="small text-danger mb-2">Preencha corretamente todos os campos obrigatórios (*) para habilitar o botão Salvar.</p>
+      }
+      <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-xp" [disabled]="!experienciaForm.valid">Salvar</button>
+        <button type="button" class="btn btn-success" (click)="novaExperiencia(experienciaForm)">Nova Experiência</button>
+        <button type="button" class="btn btn-danger" (click)="abrirModal()" [disabled]="tipoOperacao === 'INCLUIR'">Excluir</button>
+      </div>
     </div>
   </form>
 </div>
 
 <!-- Modal de Confirmação Bootstrap (padrão dos slides do professor) -->
 <div class="modal" id="myModal">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
         <h4 class="modal-title">Confirma a exclusão desta Experiência?</h4>
         <button type="button" class="btn-close" (click)="fecharModal()"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0"><strong>{{ experiencia.titulo }}</strong> será removida do catálogo.</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-danger" (click)="excluirExperiencia()">SIM</button>

@@ -1,1 +1,33 @@
 /* Estilos dos detalhes/formulário de Experiência (Integrante 2) */
+.preview {
+  height: 220px;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-vazio {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-categoria {
+  background-color: var(--xp-secondary);
+  color: var(--xp-dark);
+}
+
+/* Botão Salvar continua visível (mais claro) quando está desabilitado */
+.btn-xp:disabled {
+  background-color: var(--xp-secondary);
+  color: #ffffff;
+}
+
+/* Fundo escuro atrás do modal (o modal é aberto via style.display) */
+#myModal {
+  background-color: rgba(0, 0, 0, 0.5);
+}
