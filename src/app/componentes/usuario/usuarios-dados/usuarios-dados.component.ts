@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { FormsModule, NgForm } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { Usuario } from '../../../Usuario';
 import { UsuarioService } from '../../../servicos/usuario.service';
 
@@ -12,6 +12,8 @@ import { UsuarioService } from '../../../servicos/usuario.service';
   styleUrl: './usuarios-dados.component.css'
 })
 export class UsuariosDadosComponent {
+  private usuarioService = inject(UsuarioService);
+
   usuario: Usuario = {
     nome: '',
     email: '',
@@ -19,24 +21,68 @@ export class UsuariosDadosComponent {
     senha: '',
     interesses: ''
   };
-  confirmarSenha: string = '';
+  confirmarSenha = '';
 
-  private usuarioService = inject(UsuarioService);
+  // A interface Usuario do projeto usa uma string para armazenar interesses.
+  opcoesInteresse = ['Cultura', 'Gastronomia', 'Música', 'Esportes', 'Lazer', 'Turismo'];
+  interessesSelecionados: string[] = [];
 
-  constructor(private rota: Router) {}
+  enviando = false;
+  cadastrado = false;
+  mensagemErro = '';
 
-  cadastrarUsuario() {
+  marcarInteresse(interesse: string, evento: Event) {
+    const marcado = (evento.target as HTMLInputElement).checked;
+    if (marcado && !this.interessesSelecionados.includes(interesse)) {
+      this.interessesSelecionados.push(interesse);
+    } else if (!marcado) {
+      this.interessesSelecionados = this.interessesSelecionados.filter(item => item !== interesse);
+    }
+  }
+
+  cadastrarUsuario(formulario: NgForm) {
+    this.mensagemErro = '';
+    if (formulario.invalid) {
+      this.mensagemErro = 'Confira os campos obrigatórios antes de continuar.';
+      return;
+    }
+    if (this.usuario.nome.trim().length < 3) {
+      this.mensagemErro = 'Informe seu nome completo.';
+      return;
+    }
+    if (this.usuario.senha.length < 6) {
+      this.mensagemErro = 'A senha deve ter pelo menos 6 caracteres.';
+      return;
+    }
     if (this.usuario.senha !== this.confirmarSenha) {
-      alert('As senhas não conferem!');
+      this.mensagemErro = 'As senhas digitadas não conferem.';
+      return;
+    }
+    if (this.interessesSelecionados.length === 0) {
+      this.mensagemErro = 'Selecione pelo menos um interesse.';
       return;
     }
 
-    const novoUsuario = { ...this.usuario };
-    delete novoUsuario.id;
+    const novoUsuario: Usuario = {
+      nome: this.usuario.nome.trim(),
+      email: this.usuario.email.trim().toLowerCase(),
+      telefone: this.usuario.telefone.trim(),
+      senha: this.usuario.senha,
+      interesses: this.interessesSelecionados.join(', ')
+    };
 
-    this.usuarioService.incluirUsuario(novoUsuario).subscribe(() => {
-      alert('Usuário cadastrado com sucesso!');
-      this.rota.navigate(['/login']);
+    this.enviando = true;
+    // Projeto acadêmico: o JSON Server não oferece autenticação segura.
+    // Use apenas dados e senhas fictícios ao demonstrar o cadastro.
+    this.usuarioService.incluirUsuario(novoUsuario).subscribe({
+      next: () => {
+        this.enviando = false;
+        this.cadastrado = true;
+      },
+      error: () => {
+        this.enviando = false;
+        this.mensagemErro = 'Não foi possível salvar. Confira se o JSON Server está ligado na porta 3000.';
+      }
     });
   }
 }

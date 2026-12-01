@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title desc">
+<title id="title">Mercado e experiências locais</title><desc id="desc">Ilustração decorativa de um mercado com toldos, sol e árvores</desc>
+<circle cx="453" cy="100" r="72" fill="#f9dcc1"/>
+<path d="M73 280h451" fill="none" stroke="#a37a60" stroke-width="4" stroke-linecap="round"/>
+<rect x="146" y="120" width="298" height="158" rx="8" fill="#f5e8d6" stroke="#aa7a58" stroke-width="4"/>
+<path d="M130 122 292 48l169 74Z" fill="#eac09c" stroke="#aa7a58" stroke-width="5"/>
+<rect x="190" y="152" width="210" height="36" rx="6" fill="#e7c1a3"/>
+<text x="295" y="175" font-size="19" text-anchor="middle" fill="#965c46" font-family="sans-serif" font-weight="bold">MERCADO LOCAL</text>
+<path d="M161 192h272l-18 37H180Z" fill="#f6ba9e" stroke="#aa7a58" stroke-width="3"/>
+<path d="m195 192-5 37m37-37-2 37m39-37-1 37m37-37v37m37-37 3 37m31-37 7 37" stroke="#fff6ea" stroke-width="16"/>
+<path d="M161 192h272l-18 37H180Z" fill="none" stroke="#aa7a58" stroke-width="3"/>
+<rect x="209" y="231" width="62" height="47" fill="#f3f7ee" stroke="#a37a60" stroke-width="2"/>
+<rect x="308" y="231" width="64" height="47" fill="#f3f7ee" stroke="#a37a60" stroke-width="2"/>
+<path d="M80 279v-82m0 36c-36 0-46-34-26-51-4-33 26-48 44-27 29-6 44 36 17 54 1 15-19 27-35 24M503 278v-76m0 27c-30-3-41-25-24-43-4-32 25-42 42-22 23-6 39 29 20 47-8 16-24 19-38 18" fill="#cbb68b" stroke="#908763" stroke-width="3"/>
+<path d="M90 64c12-12 25-11 33 2m280 197h30" stroke="#f0c4a2" stroke-linecap="round" stroke-width="7" fill="none"/>
+</svg>

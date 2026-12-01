@@ -1,40 +1,88 @@
-<!-- TODO (Integrante 3): Finalizar layout do protótipo (ilustração Pampulha + checkboxes de interesses) -->
-<div class="row justify-content-center py-3">
-  <div class="col-md-8">
-    <div class="card shadow-sm p-4">
-      <h2 class="text-xp fw-bold mb-3">Cadastro de Usuário</h2>
-      <form (ngSubmit)="cadastrarUsuario()" #usuarioForm="ngForm">
-        <div class="row g-3">
-          <div class="col-md-6">
-            <label class="form-label">Nome completo *</label>
-            <input type="text" class="form-control" name="nome" [(ngModel)]="usuario.nome" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">E-mail *</label>
-            <input type="email" class="form-control" name="email" [(ngModel)]="usuario.email" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Telefone</label>
-            <input type="tel" class="form-control" name="telefone" [(ngModel)]="usuario.telefone" placeholder="(31) 99999-9999">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Interesses</label>
-            <input type="text" class="form-control" name="interesses" [(ngModel)]="usuario.interesses" placeholder="Ex: Cultura, Gastronomia">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Senha *</label>
-            <input type="password" class="form-control" name="senha" [(ngModel)]="usuario.senha" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Confirmar senha *</label>
-            <input type="password" class="form-control" name="confirmarSenha" [(ngModel)]="confirmarSenha" required>
-          </div>
+<section class="xp-cadastro container">
+  <div class="xp-layout">
+    <aside class="xp-lateral">
+      <span class="xp-etiqueta">XP CONNECT • BELO HORIZONTE</span>
+      <h1>Cadastro de <span>Usuário</span></h1>
+      <p>Crie seu perfil e descubra experiências sociais, culturais e de lazer em Belo Horizonte.</p>
+      <img class="xp-ilustracao" src="img/xp-pampulha.svg" alt="Ilustração inspirada na Pampulha, em Belo Horizonte">
+      <div class="xp-nota">Sua próxima experiência começa aqui.</div>
+    </aside>
+
+    <div class="xp-form-card">
+      @if (cadastrado) {
+        <div class="xp-finalizado" role="status">
+          <div class="xp-selo">✓</div>
+          <h2>Cadastro realizado!</h2>
+          <p>Seu perfil foi salvo na base de demonstração da XP Connect.</p>
+          <a class="xp-botao" routerLink="/login">Ir para o login</a>
         </div>
-        <button type="submit" class="btn btn-dark w-100 mt-4" [disabled]="!usuarioForm.valid">Criar Conta</button>
-        <p class="text-center small mt-3 mb-0">
-          Já possui uma conta? <a routerLink="/login" class="text-xp">Fazer login</a>
-        </p>
-      </form>
+      } @else {
+        <div class="xp-card-header">
+          <span class="xp-passo">01 / 02</span>
+          <h2>Crie sua conta</h2>
+          <p>Preencha seus dados e escolha o que você gosta de fazer.</p>
+        </div>
+
+        <form (ngSubmit)="cadastrarUsuario(usuarioForm)" #usuarioForm="ngForm">
+          <div class="xp-campos-dois">
+            <div class="xp-campo">
+              <label for="nomeUsuario">Nome completo <strong>*</strong></label>
+              <input id="nomeUsuario" type="text" class="form-control" name="nome"
+                placeholder="Digite seu nome completo" [(ngModel)]="usuario.nome" minlength="3" required>
+            </div>
+            <div class="xp-campo">
+              <label for="emailUsuario">E-mail <strong>*</strong></label>
+              <input id="emailUsuario" type="email" class="form-control" name="email"
+                placeholder="exemplo@email.com" [(ngModel)]="usuario.email" #emailCampo="ngModel" email required>
+              @if (emailCampo.invalid && emailCampo.touched) {
+                <small class="xp-ajuda-erro">Digite um e-mail válido.</small>
+              }
+            </div>
+          </div>
+
+          <div class="xp-campo">
+            <label for="telefoneUsuario">Telefone <span>(opcional)</span></label>
+            <input id="telefoneUsuario" type="tel" class="form-control" name="telefone"
+              placeholder="(31) 99999-9999" [(ngModel)]="usuario.telefone">
+          </div>
+
+          <div class="xp-campos-dois">
+            <div class="xp-campo">
+              <label for="senhaUsuario">Senha <strong>*</strong></label>
+              <input id="senhaUsuario" type="password" class="form-control" name="senha"
+                placeholder="Mínimo de 6 caracteres" [(ngModel)]="usuario.senha" minlength="6" required>
+            </div>
+            <div class="xp-campo">
+              <label for="confirmaSenha">Confirmar senha <strong>*</strong></label>
+              <input id="confirmaSenha" type="password" class="form-control" name="confirmarSenha"
+                placeholder="Repita sua senha" [(ngModel)]="confirmarSenha" required>
+            </div>
+          </div>
+
+          <fieldset class="xp-interesses">
+            <legend>Seus interesses <strong>*</strong></legend>
+            <p>Escolha uma ou mais categorias.</p>
+            <div class="xp-opcoes">
+              @for (interesse of opcoesInteresse; track interesse) {
+                <label class="xp-check">
+                  <input type="checkbox" [checked]="interessesSelecionados.includes(interesse)"
+                    (change)="marcarInteresse(interesse, $event)">
+                  <span>{{ interesse }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          @if (mensagemErro) {
+            <div class="xp-erro" role="alert">{{ mensagemErro }}</div>
+          }
+          <button class="xp-botao" type="submit" [disabled]="usuarioForm.invalid || enviando">
+            {{ enviando ? 'Salvando...' : 'Criar minha conta' }}
+          </button>
+          <p class="xp-login">Já possui uma conta? <a routerLink="/login">Fazer login</a></p>
+          <p class="xp-aviso">Protótipo acadêmico: não utilize uma senha real neste cadastro.</p>
+        </form>
+      }
     </div>
   </div>
-</div>
+</section>

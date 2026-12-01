@@ -1,50 +1,123 @@
-<!-- TODO (Integrante 3): Finalizar layout do protótipo (ilustração Mercado Central + upload de foto) -->
-<div class="row justify-content-center py-3">
-  <div class="col-md-9">
-    <div class="card shadow-sm p-4">
-      <h2 class="text-xp fw-bold mb-3">Cadastro de Empresa e Evento</h2>
-      <form (ngSubmit)="cadastrarEvento()" #empresaForm="ngForm">
-        <div class="row g-3">
-          <div class="col-md-6">
-            <label class="form-label">Nome da Empresa *</label>
-            <input type="text" class="form-control" name="empresa" [(ngModel)]="experiencia.empresa" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Título da Experiência *</label>
-            <input type="text" class="form-control" name="titulo" [(ngModel)]="experiencia.titulo" required>
-          </div>
-          <div class="col-md-4">
-            <label class="form-label">Categoria *</label>
-            <select class="form-select" name="categoria" [(ngModel)]="experiencia.categoria" required>
-              <option value="">Selecione</option>
-              <option value="Gastronomia">Gastronomia</option>
-              <option value="Cultura">Cultura</option>
-              <option value="Lazer">Lazer</option>
-            </select>
-          </div>
-          <div class="col-md-4">
-            <label class="form-label">Bairro / Região *</label>
-            <input type="text" class="form-control" name="bairro" [(ngModel)]="experiencia.bairro" placeholder="Ex: Centro, Pampulha" required>
-          </div>
-          <div class="col-md-4">
-            <label class="form-label">Preço (R$)</label>
-            <input type="number" class="form-control" name="preco" [(ngModel)]="experiencia.preco" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Data *</label>
-            <input type="date" class="form-control" name="data" [(ngModel)]="experiencia.data" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Horário *</label>
-            <input type="text" class="form-control" name="horario" [(ngModel)]="experiencia.horario" placeholder="Ex: 14:00" required>
-          </div>
-          <div class="col-12">
-            <label class="form-label">Descrição *</label>
-            <textarea class="form-control" rows="3" name="descricao" [(ngModel)]="experiencia.descricao" required></textarea>
-          </div>
+<section class="xp-cadastro container">
+  <div class="xp-layout">
+    <aside class="xp-lateral">
+      <span class="xp-etiqueta">XP CONNECT • PARA ORGANIZADORES</span>
+      <h1>Cadastro de <span>Empresa</span></h1>
+      <p>Divulgue eventos, oficinas e atividades. Conecte sua empresa a pessoas que querem descobrir Belo Horizonte.</p>
+      <img class="xp-ilustracao" src="img/xp-mercado.svg" alt="Ilustração de um estabelecimento cultural de Belo Horizonte">
+      <div class="xp-nota">Mostre sua experiência para a cidade.</div>
+    </aside>
+
+    <div class="xp-form-card">
+      @if (cadastrado) {
+        <div class="xp-finalizado" role="status">
+          <div class="xp-selo">✓</div>
+          <h2>Experiência cadastrada!</h2>
+          <p>Seu evento foi salvo na API de demonstração da XP Connect.</p>
+          <a class="xp-botao" routerLink="/experiencias">Ver experiências</a>
         </div>
-        <button type="submit" class="btn btn-dark w-100 mt-4" [disabled]="!empresaForm.valid">Cadastrar Evento</button>
-      </form>
+      } @else {
+        <div class="xp-card-header">
+          <span class="xp-passo">02 / 02</span>
+          <h2>Divulgue sua experiência</h2>
+          <p>Insira as informações da empresa e do evento.</p>
+        </div>
+        <form (ngSubmit)="cadastrarEvento(empresaForm)" #empresaForm="ngForm">
+          <h3 class="xp-bloco-titulo">Dados da empresa</h3>
+          <div class="xp-campos-dois">
+            <div class="xp-campo">
+              <label for="nomeEmpresa">Nome da empresa <strong>*</strong></label>
+              <input id="nomeEmpresa" type="text" class="form-control" name="empresa"
+                placeholder="Ex.: Cultura BH" [(ngModel)]="experiencia.empresa" required>
+            </div>
+            <div class="xp-campo">
+              <label for="emailEmpresa">E-mail para contato <strong>*</strong></label>
+              <input id="emailEmpresa" type="email" class="form-control" name="emailContato"
+                placeholder="contato@empresa.com" [(ngModel)]="emailContato" email required>
+            </div>
+          </div>
+          <div class="xp-campo">
+            <label for="telefoneEmpresa">Telefone para contato <strong>*</strong></label>
+            <input id="telefoneEmpresa" type="tel" class="form-control" name="telefoneContato"
+              placeholder="(31) 99999-9999" [(ngModel)]="telefoneContato" required>
+          </div>
+
+          <h3 class="xp-bloco-titulo">Dados da experiência / evento</h3>
+          <div class="xp-campos-dois">
+            <div class="xp-campo">
+              <label for="tituloExperiencia">Título da experiência <strong>*</strong></label>
+              <input id="tituloExperiencia" type="text" class="form-control" name="titulo"
+                placeholder="Ex.: Oficina de cerâmica" [(ngModel)]="experiencia.titulo" required>
+            </div>
+            <div class="xp-campo">
+              <label for="categoriaExperiencia">Categoria <strong>*</strong></label>
+              <select id="categoriaExperiencia" class="form-select" name="categoria" [(ngModel)]="experiencia.categoria" required>
+                <option value="">Selecione a categoria</option>
+                <option value="Cultura">Cultura</option>
+                <option value="Gastronomia">Gastronomia</option>
+                <option value="Lazer">Lazer</option>
+                <option value="Música">Música</option>
+                <option value="Esportes">Esportes</option>
+                <option value="Turismo">Turismo</option>
+              </select>
+            </div>
+          </div>
+          <div class="xp-campo">
+            <label for="descricaoExperiencia">Descrição <strong>*</strong></label>
+            <textarea id="descricaoExperiencia" class="form-control" name="descricao" rows="3"
+              placeholder="Conte o que os participantes vão encontrar..." [(ngModel)]="experiencia.descricao" required></textarea>
+          </div>
+          <div class="xp-campos-tres">
+            <div class="xp-campo">
+              <label for="dataExperiencia">Data <strong>*</strong></label>
+              <input id="dataExperiencia" type="date" class="form-control" name="data" [(ngModel)]="experiencia.data" required>
+            </div>
+            <div class="xp-campo">
+              <label for="horarioExperiencia">Horário <strong>*</strong></label>
+              <input id="horarioExperiencia" type="time" class="form-control" name="horario" [(ngModel)]="experiencia.horario" required>
+            </div>
+            <div class="xp-campo">
+              <label for="precoExperiencia">Preço (R$) <strong>*</strong></label>
+              <input id="precoExperiencia" type="number" class="form-control" name="preco"
+                min="0" step="0.01" [(ngModel)]="experiencia.preco" required>
+            </div>
+          </div>
+          <div class="xp-campos-dois">
+            <div class="xp-campo">
+              <label for="bairroExperiencia">Bairro / região <strong>*</strong></label>
+              <input id="bairroExperiencia" type="text" class="form-control" name="bairro"
+                placeholder="Ex.: Centro" [(ngModel)]="experiencia.bairro" required>
+            </div>
+            <div class="xp-campo">
+              <label for="enderecoExperiencia">Endereço completo <strong>*</strong></label>
+              <input id="enderecoExperiencia" type="text" class="form-control" name="endereco"
+                placeholder="Rua, número e complemento" [(ngModel)]="endereco" required>
+            </div>
+          </div>
+          <div class="xp-campos-dois xp-imagens">
+            <div class="xp-campo">
+              <label for="arquivoExperiencia">Foto do evento <span>(opcional, até 500 KB)</span></label>
+              <input id="arquivoExperiencia" type="file" class="form-control"
+                accept="image/png,image/jpeg,image/webp" (change)="selecionarImagem($event)">
+              <small>PNG, JPG ou WebP. Também é possível usar um link.</small>
+              <label for="linkExperiencia" class="xp-label-link">Ou informe o link de uma imagem</label>
+              <input id="linkExperiencia" type="url" class="form-control" name="linkImagem"
+                placeholder="https://..." [(ngModel)]="linkImagem">
+            </div>
+            <div class="xp-previa">
+              <img [src]="imagemSelecionada || linkImagem || 'img/xp-mercado.svg'" alt="Prévia da imagem da experiência">
+              <span>Pré-visualização</span>
+            </div>
+          </div>
+          @if (mensagemErro) {
+            <div class="xp-erro" role="alert">{{ mensagemErro }}</div>
+          }
+          <button class="xp-botao" type="submit" [disabled]="empresaForm.invalid || enviando">
+            {{ enviando ? 'Salvando...' : 'Cadastrar experiência' }}
+          </button>
+          <p class="xp-aviso">Os eventos cadastrados aparecem na base de demonstração do projeto.</p>
+        </form>
+      }
     </div>
   </div>
-</div>
+</section>

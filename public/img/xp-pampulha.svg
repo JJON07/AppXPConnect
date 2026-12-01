@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title desc">
+<title id="title">Pampulha em tons quentes</title><desc id="desc">Ilustração decorativa de arcos, árvores e sol representando a Pampulha</desc>
+<defs><linearGradient id="sol" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe6cf"/><stop offset="1" stop-color="#f8a78f"/></linearGradient></defs>
+<circle cx="430" cy="105" r="71" fill="url(#sol)" opacity=".85"/><ellipse cx="290" cy="288" rx="235" ry="20" fill="#f5d4b7" opacity=".45"/>
+<path d="M72 262H531" fill="none" stroke="#a97956" stroke-width="4" stroke-linecap="round"/>
+<path d="M97 261c27-135 46-132 80 0h31c31-181 85-203 123 0h26c33-140 80-152 105 0" fill="#fbe8d6" stroke="#a97956" stroke-width="5"/>
+<path d="M105 260c22-113 39-111 65 0M215 260c29-157 72-169 110 0M365 260c29-118 65-126 89 0" fill="none" stroke="#e59a73" stroke-width="2.5"/>
+<path d="M90 267c68 16 137 17 205 3 62-14 153-17 230 0" fill="none" stroke="#90bab3" stroke-width="6" stroke-linecap="round"/>
+<path d="M56 260V205m-22 0 22-19 22 19M56 232c-30 7-33-18-23-29-8-23 19-40 34-24 22-3 33 21 18 38-6 14-18 15-29 15" fill="#d6bea0" stroke="#8f8b69" stroke-width="3"/>
+<path d="M505 264v-65m-18 8 18-17 18 17M505 234c-28 3-35-17-21-28-6-21 19-37 34-22 21 0 30 24 16 37-5 14-20 15-29 13" fill="#d8baa0" stroke="#8f8b69" stroke-width="3"/>
+<path d="M83 105c10-16 20-17 32-4 11-13 28-12 39 4M343 56c10-15 26-14 34 0" fill="none" stroke="#f5c6a2" stroke-width="8" stroke-linecap="round"/>
+</svg>
