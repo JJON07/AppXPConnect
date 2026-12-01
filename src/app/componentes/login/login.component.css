@@ -1,1 +1,29 @@
-/* Estilos da tela de Login (Integrante 1) */
+.login-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #faf4ec 0%, #f1dfd0 100%);
+}
+
+.login-card {
+  max-width: 960px;
+  width: 100%;
+  border-radius: 18px;
+}
+
+.login-brand-panel {
+  background: linear-gradient(160deg, #d96b43 0%, #a84726 100%);
+  min-height: 320px;
+}
+
+.brand-badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.18);
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+.highlight-item {
+  font-size: 0.92rem;
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 8px 14px;
+  border-radius: 10px;
+}

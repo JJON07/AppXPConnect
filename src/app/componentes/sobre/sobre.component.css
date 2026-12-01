@@ -1,1 +1,18 @@
-/* Estilos da tela Sobre Nós (Integrante 1) */
+.bh-illustration-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #ede2d6;
+}
+
+.sobre-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: #fde9df;
+  color: var(--xp-primary);
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

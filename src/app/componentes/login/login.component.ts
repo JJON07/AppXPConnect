@@ -1,26 +1,35 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
   public email: string = '';
   public password: string = '';
+  public mensagemErro: string = '';
 
   constructor(private rota: Router) {}
 
   login() {
     if (this.email.trim() === '' || this.password.trim() === '') {
-      alert('Digitação do Login e Password é obrigatória!');
+      this.mensagemErro = 'Digitação do E-mail e Senha é obrigatória!';
+      alert(this.mensagemErro);
       return;
-    } else {
-      this.rota.navigate(['/home']);
     }
+
+    this.mensagemErro = '';
+    this.rota.navigate(['/home']);
+  }
+
+  preencherDemo() {
+    this.email = 'joao@xpconnect.com.br';
+    this.password = '123';
+    this.mensagemErro = '';
   }
 }

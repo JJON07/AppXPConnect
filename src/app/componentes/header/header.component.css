@@ -1,4 +1,42 @@
+.xp-navbar {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.xp-brand-accent {
+  color: var(--xp-primary);
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.xp-brand-dark {
+  color: var(--xp-dark);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.nav-link {
+  color: #444444;
+  font-weight: 500;
+  font-size: 0.94rem;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--xp-primary);
+}
+
 .nav-link.active {
   color: var(--xp-primary) !important;
   font-weight: 600;
+}
+
+.nav-link.active::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background-color: var(--xp-primary);
+  margin-top: 2px;
+  border-radius: 2px;
 }

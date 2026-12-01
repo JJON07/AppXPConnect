@@ -1,28 +1,75 @@
-<!-- TODO (Integrante 1): Desenvolver o layout completo da Home conforme o protótipo -->
-<div class="text-center py-4">
-  <h1 class="text-xp fw-bold">Bem-vindo(a) à XP Connect</h1>
-  <p class="lead">Conectando pessoas a experiências sociais, gastronômicas e culturais em Belo Horizonte.</p>
-  <div class="row g-3 mt-4 justify-content-center">
-    <div class="col-md-4">
-      <div class="card p-4 shadow-sm h-100">
-        <h5>Explorar Experiências</h5>
-        <p class="small text-muted">Descubra atividades culturais, sociais e de lazer em BH.</p>
-        <a routerLink="/experiencias" class="btn btn-xp mt-auto">Explorar</a>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card p-4 shadow-sm h-100">
-        <h5>Cadastro de Usuário</h5>
-        <p class="small text-muted">Crie seu perfil na plataforma e selecione seus interesses.</p>
-        <a routerLink="/cadastro-usuario" class="btn btn-dark mt-auto">Cadastrar</a>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card p-4 shadow-sm h-100">
-        <h5>Cadastro de Empresa</h5>
-        <p class="small text-muted">Empresas ou organizadores podem divulgar seus eventos.</p>
-        <a routerLink="/cadastro-empresa" class="btn btn-dark mt-auto">Cadastrar Evento</a>
-      </div>
+<section class="home-section py-3">
+  <!-- Cabeçalho / Hero fiel à Tela 1 do Protótipo -->
+  <div class="text-center mx-auto home-hero mb-4">
+    <h1 class="home-title fw-bold mb-3">
+      {{ tituloPrincipal }}
+    </h1>
+    <p class="home-subtitle text-muted mb-4">
+      {{ subtitulo }}
+    </p>
+    <div class="home-callout shadow-sm mx-auto px-4 py-3">
+      {{ destaqueCaixa }}
     </div>
   </div>
-</div>
+
+  <!-- Primeira linha de cards (3 cards) usando @for e [ngStyle] -->
+  <div class="row g-4 justify-content-center mt-2">
+    @for (card of atalhosPrincipais; track card.titulo) {
+      <div class="col-md-4">
+        <div
+          class="card xp-shortcut-card h-100 border-0 shadow-sm text-center p-4"
+          [ngStyle]="{ 'background-color': card.corFundo }">
+          <div class="card-body d-flex flex-column justify-content-between p-1">
+            <div>
+              <h5 class="fw-bold mb-2 text-dark">{{ card.titulo }}</h5>
+              <p class="small text-dark opacity-75 mb-4">{{ card.descricao }}</p>
+            </div>
+            <div>
+              <button
+                type="button"
+                class="btn btn-dark px-4 py-2 rounded-3 fw-medium"
+                (click)="navegarPara(card.rota)">
+                {{ card.textoBotao }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Segunda linha de cards (2 cards centralizados) -->
+  <div class="row g-4 justify-content-center mt-1">
+    @for (card of atalhosSecundarios; track card.titulo) {
+      <div class="col-md-4">
+        <div
+          class="card xp-shortcut-card h-100 border-0 shadow-sm text-center p-4"
+          [ngStyle]="{ 'background-color': card.corFundo }">
+          <div class="card-body d-flex flex-column justify-content-between p-1">
+            <div>
+              <h5 class="fw-bold mb-2 text-dark">{{ card.titulo }}</h5>
+              <p class="small text-dark opacity-75 mb-4">{{ card.descricao }}</p>
+            </div>
+            <div>
+              <a [routerLink]="card.rota" class="btn btn-dark px-4 py-2 rounded-3 fw-medium">
+                {{ card.textoBotao }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Faixa de Categorias de Experiências em BH -->
+  <div class="text-center mt-5 pt-3">
+    <p class="small text-uppercase fw-semibold text-muted mb-2">Categorias em destaque em Belo Horizonte</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      @for (categoria of categoriasBH; track categoria) {
+        <a routerLink="/experiencias" class="badge rounded-pill xp-category-badge text-decoration-none px-3 py-2">
+          {{ categoria }}
+        </a>
+      }
+    </div>
+  </div>
+</section>

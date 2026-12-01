@@ -1,5 +1,114 @@
-<!-- TODO (Integrante 1): Desenvolver o layout completo da tela Sobre Nós conforme o protótipo -->
-<div class="py-4">
-  <h2 class="text-xp fw-bold mb-3">Sobre Nós</h2>
-  <p>A XP Connect é uma plataforma desenvolvida por estudantes de Ciência da Computação da Universidade FUMEC para conectar pessoas a experiências autênticas em Belo Horizonte.</p>
-</div>
+<section class="sobre-section py-3">
+  <!-- Cabeçalho fiel à Tela 6 do Protótipo -->
+  <div class="text-center mb-5">
+    <h1 class="text-xp fw-bold mb-2">Sobre Nós</h1>
+    <p class="text-muted">Conheça a XP Connect, nosso propósito e a equipe por trás do projeto.</p>
+  </div>
+
+  <!-- Conteúdo em 2 colunas: Ilustração BH + Blocos Institucionais -->
+  <div class="row align-items-center g-4 mb-5">
+    <div class="col-lg-5 text-center">
+      <div class="bh-illustration-card p-4 shadow-sm">
+        <!-- Ilustração vetorial em tons quentes representando as montanhas e a cidade de Belo Horizonte -->
+        <svg viewBox="0 0 360 230" class="w-100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de Belo Horizonte">
+          <rect width="360" height="230" rx="14" fill="#fdf6ee"/>
+          <circle cx="290" cy="52" r="26" fill="#f6c79c"/>
+          <!-- Serra do Curral -->
+          <path d="M0 170 Q75 95 160 135 T360 110 L360 230 L0 230 Z" fill="#e6b08a"/>
+          <path d="M0 185 Q110 115 215 155 T360 140 L360 230 L0 230 Z" fill="#d98962"/>
+          <!-- Prédios estilizados -->
+          <rect x="45" y="120" width="38" height="80" rx="3" fill="#fff5eb" stroke="#b5623d" stroke-width="2"/>
+          <rect x="92" y="95" width="46" height="105" rx="3" fill="#fce8d5" stroke="#b5623d" stroke-width="2"/>
+          <rect x="148" y="130" width="42" height="70" rx="3" fill="#fff5eb" stroke="#b5623d" stroke-width="2"/>
+          <rect x="200" y="108" width="52" height="92" rx="3" fill="#f7d5ba" stroke="#b5623d" stroke-width="2"/>
+          <rect x="262" y="138" width="44" height="62" rx="3" fill="#fff5eb" stroke="#b5623d" stroke-width="2"/>
+          <!-- Base verde -->
+          <rect x="0" y="196" width="360" height="34" fill="#8fa876"/>
+        </svg>
+        <p class="small fw-semibold text-muted mt-3 mb-0">Belo Horizonte — Cultura, Gastronomia e Economia Criativa</p>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      @for (bloco of blocosSobre; track bloco.titulo) {
+        <div class="d-flex align-items-start gap-3 mb-4 sobre-item">
+          <div class="sobre-icon flex-shrink-0">
+            {{ bloco.icone }}
+          </div>
+          <div>
+            <h5 class="fw-bold mb-1 text-dark">{{ bloco.titulo }}</h5>
+            <p class="text-muted mb-0 small lh-base">{{ bloco.texto }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Seção interativa com @switch e [ngClass] (diretivas dos slides do professor) -->
+  <div class="card border-0 shadow-sm p-4 mb-5 bg-white rounded-4">
+    <h4 class="fw-bold text-center mb-3">Como a XP Connect funciona</h4>
+    <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+      <button
+        type="button"
+        class="btn btn-sm px-3 rounded-pill"
+        [ngClass]="abaAtiva === 'clientes' ? 'btn-xp' : 'btn-outline-secondary'"
+        (click)="selecionarAba('clientes')">
+        Para Clientes (Exploradores)
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm px-3 rounded-pill"
+        [ngClass]="abaAtiva === 'empresas' ? 'btn-xp' : 'btn-outline-secondary'"
+        (click)="selecionarAba('empresas')">
+        Para Empresas Parceiras
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm px-3 rounded-pill"
+        [ngClass]="abaAtiva === 'contato' ? 'btn-xp' : 'btn-outline-secondary'"
+        (click)="selecionarAba('contato')">
+        Contato
+      </button>
+    </div>
+
+    <div class="text-center mx-auto" style="max-width: 680px;">
+      @switch (abaAtiva) {
+        @case ('clientes') {
+          <p class="mb-3 text-muted">
+            Moradores e turistas encontram oficinas, degustações, passeios culturais e eventos autênticos em Belo Horizonte fora do circuito convencional, filtrando por categoria e bairro.
+          </p>
+          <a routerLink="/experiencias" class="btn btn-xp btn-sm px-4">Explorar Experiências</a>
+        }
+        @case ('empresas') {
+          <p class="mb-3 text-muted">
+            Produtores artesanais, chefs locais, ateliês e guias ganham visibilidade digital e um canal direto para divulgar suas atividades, datas, horários e valores na plataforma.
+          </p>
+          <a routerLink="/cadastro-empresa" class="btn btn-dark btn-sm px-4">Cadastrar Evento</a>
+        }
+        @default {
+          <p class="mb-1 text-muted">
+            <strong>E-mail do projeto:</strong> contato&#64;xpconnect-bh.com.br
+          </p>
+          <p class="mb-0 text-muted small">
+            Universidade FUMEC — Rua Cobre, 200, Cruzeiro, Belo Horizonte - MG
+          </p>
+        }
+      }
+    </div>
+  </div>
+
+  <!-- Equipe do Projeto -->
+  <div>
+    <h4 class="fw-bold text-center text-xp mb-3">Integrantes do Grupo</h4>
+    <div class="row g-3 justify-content-center">
+      @for (membro of integrantes; track membro.nome) {
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 text-center p-3 rounded-4 bg-white">
+            <h6 class="fw-bold mb-1 text-dark">{{ membro.nome }}</h6>
+            <p class="small text-muted mb-0">{{ membro.papel }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

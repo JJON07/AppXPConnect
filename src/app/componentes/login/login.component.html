@@ -1,19 +1,86 @@
-<!-- TODO (Integrante 1): Personalizar com template MDBootstrap (diferente do AppCarros) -->
-<div class="row justify-content-center mt-5">
-  <div class="col-md-5">
-    <div class="card shadow-sm p-4">
-      <h2 class="text-center text-xp fw-bold mb-3">XP Connect — Login</h2>
-      <form (ngSubmit)="login()">
-        <div class="mb-3">
-          <label class="form-label">E-mail</label>
-          <input type="email" name="email" class="form-control" [(ngModel)]="email" placeholder="Digite seu e-mail" />
+<!-- Template inspirado em MDBootstrap Login (variação em card dividido, diferente do AppCarros) -->
+<section class="login-wrapper d-flex align-items-center justify-content-center py-4 px-3">
+  <div class="card login-card shadow-lg border-0 overflow-hidden">
+    <div class="row g-0">
+      <!-- Painel Esquerdo: Identidade Visual XP Connect -->
+      <div class="col-lg-6 login-brand-panel d-flex flex-column justify-content-between p-4 p-md-5 text-white">
+        <div>
+          <div class="brand-badge mb-4">
+            <span class="fw-bold fs-4">Xp Connect</span>
+          </div>
+          <h1 class="fw-bold mb-3">Desvende o novo.<br>Viva o local.</h1>
+          <p class="opacity-90 mb-4">
+            Conecte-se a experiências autênticas de gastronomia regional, arte, ofícios e cultura em Belo Horizonte.
+          </p>
         </div>
-        <div class="mb-3">
-          <label class="form-label">Senha</label>
-          <input type="password" name="password" class="form-control" [(ngModel)]="password" placeholder="Digite sua senha" />
+
+        <div class="login-highlights">
+          <div class="highlight-item mb-2">✓ Curadoria de vivências locais em BH</div>
+          <div class="highlight-item mb-2">✓ Conexão direta com produtores e anfitriões</div>
+          <div class="highlight-item">✓ Agendamento simples e transparente</div>
         </div>
-        <button type="submit" class="btn btn-xp w-100">Entrar</button>
-      </form>
+      </div>
+
+      <!-- Painel Direito: Formulário de Login (Template-driven Form) -->
+      <div class="col-lg-6 bg-white p-4 p-md-5 d-flex flex-column justify-content-center">
+        <div class="mb-4">
+          <h2 class="fw-bold text-dark mb-1">Acesse sua conta</h2>
+          <p class="text-muted small mb-0">Informe seu e-mail e senha para entrar na plataforma.</p>
+        </div>
+
+        @if (mensagemErro !== '') {
+          <div class="alert alert-danger py-2 small" role="alert">
+            {{ mensagemErro }}
+          </div>
+        }
+
+        <form (ngSubmit)="login()" #loginForm="ngForm">
+          <div class="mb-3">
+            <label for="email" class="form-label fw-medium">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control form-control-lg"
+              placeholder="seuemail@exemplo.com"
+              [(ngModel)]="email"
+              required />
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label fw-medium">Senha</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control form-control-lg"
+              placeholder="Digite sua senha"
+              [(ngModel)]="password"
+              required />
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-xp btn-lg w-100 fw-semibold mb-3"
+            [disabled]="!loginForm.valid">
+            Entrar
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm w-100 mb-4"
+            (click)="preencherDemo()">
+            Preencher acesso de demonstração
+          </button>
+
+          <div class="text-center small text-muted">
+            Ainda não possui uma conta?
+            <a routerLink="/cadastro-usuario" class="text-xp fw-semibold text-decoration-none">
+              Cadastre-se aqui
+            </a>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
-</div>
+</section>

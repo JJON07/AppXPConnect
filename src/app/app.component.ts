@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './componentes/header/header.component';
 import { FooterComponent } from './componentes/footer/footer.component';
 
@@ -12,4 +12,6 @@ import { FooterComponent } from './componentes/footer/footer.component';
 })
 export class AppComponent {
   title = 'AppXPConnect';
+
+  constructor(public router: Router) {}
 }
