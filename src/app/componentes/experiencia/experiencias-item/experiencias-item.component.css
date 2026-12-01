@@ -1,1 +1,13 @@
 /* Estilos do card individual (Integrante 2) */
+.card-experiencia img {
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-experiencia {
+  transition: transform 0.2s;
+}
+
+.card-experiencia:hover {
+  transform: translateY(-4px);
+}

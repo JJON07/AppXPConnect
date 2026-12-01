@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Experiencia } from '../../../Experiencia';
 import { ExperienciaService } from '../../../servicos/experiencia.service';
@@ -8,23 +8,18 @@ import { ExperienciaService } from '../../../servicos/experiencia.service';
 @Component({
   selector: 'app-experiencias-dados',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, RouterLink],
   templateUrl: './experiencias-dados.component.html',
   styleUrl: './experiencias-dados.component.css'
 })
 export class ExperienciasDadosComponent implements OnInit {
-  experiencia: Experiencia = {
-    titulo: '',
-    categoria: '',
-    bairro: '',
-    descricao: '',
-    data: '',
-    horario: '',
-    preco: 0,
-    imagem: '',
-    empresa: ''
-  };
+  experiencia: Experiencia = this.experienciaVazia();
   tipoOperacao: string = 'ALTERAR';
+
+  // Listas usadas nos <select> e nas regras de validação do formulário
+  categorias: string[] = ['Gastronomia', 'Cultura', 'Lazer'];
+  padraoHorario: string = '^([01][0-9]|2[0-3]):[0-5][0-9]$';
+  padraoImagem: string = '^https?://.+';
 
   private experienciaService = inject(ExperienciaService);
   private cdr = inject(ChangeDetectorRef);
@@ -41,11 +36,35 @@ export class ExperienciasDadosComponent implements OnInit {
     }
   }
 
-  novaExperiencia() {
+  experienciaVazia(): Experiencia {
+    return {
+      titulo: '',
+      categoria: '',
+      bairro: '',
+      descricao: '',
+      data: '',
+      horario: '',
+      preco: 0,
+      imagem: '',
+      empresa: ''
+    };
+  }
+
+  // Limpa o formulário inteiro e passa para o modo de inclusão
+  novaExperiencia(form: NgForm) {
+    form.resetForm();
+    this.experiencia = this.experienciaVazia();
     this.tipoOperacao = 'INCLUIR';
   }
 
-  submit() {
+  submit(form: NgForm) {
+    // Regra de segurança: não envia para a API se algum campo estiver inválido
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      alert('Existem campos obrigatórios não preenchidos ou preenchidos de forma errada!');
+      return;
+    }
+
     if (this.tipoOperacao === 'INCLUIR') {
       const novaExp = { ...this.experiencia };
       delete novaExp.id;
